@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golden Enterprises | Party Decoration Items</title>
+  <meta name="description" content="Golden Enterprises sells balloons, backdrops, lights, banners and table decor for birthdays, weddings, baby showers and celebrations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+/* Golden Enterprises - style.css */
+:root {
+  --plum: #2b1238;
+  --plum-soft: #4a2560;
+  --gold: #d4a017;
+  --gold-light: #f2c94c;
+  --rose: #f4a3b8;
+  --paper: #fbf9ff;
+  --text: #2a2133;
+  --muted: #6a5f75;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--paper);
+  line-height: 1.65;
+}
+h1, h2, h3, .logo { font-family: "Fraunces", Georgia, serif; line-height: 1.15; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 6vw;
+  background: var(--plum);
+  color: #fff;
+}
+.logo { font-size: 1.4rem; font-weight: 800; text-decoration: none; color: #fff; }
+.logo span { color: var(--gold-light); }
+.site-header nav { display: flex; align-items: center; gap: 26px; }
+.site-header nav a { text-decoration: none; font-weight: 600; }
+.site-header nav a:not(.btn):hover { color: var(--gold-light); }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--plum);
+  font-weight: 700;
+  padding: 13px 26px;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: background .2s, color .2s;
+}
+.btn:hover { background: var(--gold-light); border-color: var(--gold-light); }
+.btn-small { padding: 8px 18px; }
+.btn-outline { background: transparent; color: #fff; border-color: #fff; }
+.btn-outline:hover { background: #fff; color: var(--plum); border-color: #fff; }
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 40px;
+  padding: 80px 6vw;
+  background: linear-gradient(135deg, var(--plum) 0%, var(--plum-soft) 100%);
+  color: #fff;
+  overflow: hidden;
+}
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; margin-bottom: 20px; }
+.hero p { max-width: 52ch; font-size: 1.1rem; color: #e6dcee; margin-bottom: 32px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* Balloon cluster (the one memorable element) */
+.hero-art { position: relative; height: 380px; }
+.balloon {
+  position: absolute;
+  width: 120px; height: 150px;
+  border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%;
+  box-shadow: inset -14px -14px 0 rgba(0,0,0,.12), inset 12px 14px 0 rgba(255,255,255,.28);
+  animation: float 6s ease-in-out infinite;
+}
+.balloon::after {
+  content: ""; position: absolute; left: 50%; top: 100%;
+  width: 2px; height: 90px; background: rgba(255,255,255,.4);
+}
+.b1 { background: var(--gold);       left: 8%;  top: 40px;  }
+.b2 { background: var(--rose);       left: 38%; top: 0;     width: 140px; height: 174px; animation-delay: -1s; }
+.b3 { background: #fff;              left: 68%; top: 50px;  animation-delay: -2s; }
+.b4 { background: var(--gold-light); left: 22%; top: 190px; width: 100px; height: 126px; animation-delay: -3s; }
+.b5 { background: #b98ad6;           left: 55%; top: 200px; width: 100px; height: 126px; animation-delay: -4s; }
+.b6 { background: var(--rose);       left: 80%; top: 210px; width: 80px;  height: 100px; animation-delay: -5s; }
+@keyframes float { 50% { transform: translateY(-14px); } }
+
+.confetti { position: absolute; width: 12px; height: 12px; border-radius: 3px; transform: rotate(25deg); }
+.c1 { background: var(--gold-light); left: 2%;  top: 10px; }
+.c2 { background: var(--rose);       left: 92%; top: 20px; }
+.c3 { background: #fff;              left: 48%; top: 340px; }
+.c4 { background: var(--gold);       left: 10%; top: 350px; }
+
+/* Sections */
+.section { padding: 80px 6vw; }
+.section h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 800; margin-bottom: 10px; }
+.lead { color: var(--muted); max-width: 60ch; margin-bottom: 40px; }
+.dark { background: var(--plum); color: #fff; }
+.dark .lead { color: #d9cce6; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+.grid.three { margin-top: 32px; }
+
+/* Product cards */
+.card {
+  background: #fff;
+  border: 1px solid #e9e1f2;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.card h3 { font-size: 1.2rem; padding: 18px 20px 4px; }
+.card p { padding: 0 20px 22px; color: var(--muted); }
+.swatch { height: 130px; display: grid; place-items: center; font-size: 3rem; }
+.s-gold { background: #fbe9b0; }
+.s-rose { background: #fbd4de; }
+.s-plum { background: #e3d0f0; }
+.s-mint { background: #cdeee0; }
+.s-sky  { background: #d3e7fa; }
+
+/* Occasions */
+.occasions {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0 40px;
+}
+.occasions li {
+  padding: 20px 0;
+  border-top: 1px solid rgba(242, 201, 76, .45);
+}
+.occasions strong { display: block; font-family: "Fraunces", serif; font-size: 1.25rem; color: var(--gold-light); }
+.occasions span { color: #d9cce6; }
+
+/* Why us */
+.point { border-left: 4px solid var(--gold); padding-left: 20px; }
+.point h3 { font-size: 1.2rem; margin-bottom: 6px; }
+.point p { color: var(--muted); }
+
+/* Contact */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  background: #f1e9fa;
+}
+.contact address { font-style: normal; line-height: 1.9; }
+.form {
+  background: #fff;
+  padding: 30px;
+  border-radius: var(--radius);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.form label { font-weight: 700; margin-top: 10px; }
+.form input, .form select, .form textarea {
+  font: inherit;
+  padding: 11px 13px;
+  border: 1px solid #cfc3dc;
+  border-radius: 10px;
+  background: var(--paper);
+}
+.form .btn { margin-top: 18px; align-self: flex-start; }
+
+/* Footer */
+.site-footer {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding: 28px 6vw;
+  background: var(--plum);
+  color: #d9cce6;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .hero, .contact { grid-template-columns: 1fr; }
+  .hero { padding: 56px 6vw; }
+  .hero-art { height: 340px; }
+  .site-header nav a:not(.btn) { display: none; }
+  .section { padding: 56px 6vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .balloon { animation: none; }
+}
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="#top">Golden <span>Enterprises</span></a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#occasions">Occasions</a>
+      <a href="#why">Why us</a>
+      <a href="#contact" class="btn btn-small">Order now</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Everything you need to make the party unforgettable.</h1>
+        <p>Balloons, backdrops, lights, banners and table décor for birthdays, weddings, baby showers and every celebration in between.</p>
+        <div class="hero-actions">
+          <a href="#shop" class="btn">Browse products</a>
+          <a href="#contact" class="btn btn-outline">Get a quote</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="balloon b1"></span>
+        <span class="balloon b2"></span>
+        <span class="balloon b3"></span>
+        <span class="balloon b4"></span>
+        <span class="balloon b5"></span>
+        <span class="balloon b6"></span>
+        <span class="confetti c1"></span>
+        <span class="confetti c2"></span>
+        <span class="confetti c3"></span>
+        <span class="confetti c4"></span>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="section" id="shop">
+      <h2>What we sell</h2>
+      <p class="lead">Everything is in stock and ready to pick up or ship, in single pieces or full party sets.</p>
+      <div class="grid">
+        <article class="card"><div class="swatch s-gold">🎈</div><h3>Balloons</h3><p>Latex, foil, number and chrome balloons, plus garland kits.</p></article>
+        <article class="card"><div class="swatch s-rose">🎀</div><h3>Backdrops &amp; banners</h3><p>Photo backdrops, happy birthday banners and fringe curtains.</p></article>
+        <article class="card"><div class="swatch s-plum">✨</div><h3>Lights</h3><p>Fairy lights, LED curtains and neon-style signs.</p></article>
+        <article class="card"><div class="swatch s-mint">🍽️</div><h3>Table décor</h3><p>Tablecloths, plates, cups, centerpieces and cake toppers.</p></article>
+        <article class="card"><div class="swatch s-sky">🎊</div><h3>Confetti &amp; poppers</h3><p>Party poppers, streamers, foil confetti and sparklers.</p></article>
+        <article class="card"><div class="swatch s-gold">🎁</div><h3>Return gifts</h3><p>Goodie bags, small toys and gift wrap in bulk.</p></article>
+      </div>
+    </section>
+
+    <!-- OCCASIONS -->
+    <section class="section dark" id="occasions">
+      <h2>Ready-made sets for every occasion</h2>
+      <p class="lead">Pick a set and everything arrives matched in colour and theme.</p>
+      <ul class="occasions">
+        <li><strong>Birthday</strong><span>Kids, teens and milestone birthdays</span></li>
+        <li><strong>Wedding &amp; engagement</strong><span>Stage, entrance and table styling</span></li>
+        <li><strong>Baby shower</strong><span>Boy, girl and gender-reveal themes</span></li>
+        <li><strong>Anniversary</strong><span>Romantic lights and flower décor</span></li>
+        <li><strong>Festivals</strong><span>Diwali, Christmas, New Year and more</span></li>
+        <li><strong>Corporate events</strong><span>Branded banners and stage décor</span></li>
+      </ul>
+    </section>
+
+    <!-- WHY US -->
+    <section class="section" id="why">
+      <h2>Why choose Golden Enterprises</h2>
+      <div class="grid three">
+        <div class="point"><h3>Wholesale and retail prices</h3><p>Buy one pack or a hundred. Bulk orders get better rates.</p></div>
+        <div class="point"><h3>Quality you can check</h3><p>Every item is inspected before it is packed.</p></div>
+        <div class="point"><h3>Help with planning</h3><p>Tell us your budget and theme and we will suggest a full set.</p></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="contact-info">
+        <h2>Tell us about your party</h2>
+        <p class="lead">Send your date, theme and budget. We reply with a quote.</p>
+        <address>
+          <strong>Golden Enterprises</strong><br>
+          Your shop address, City, PIN<br>
+          Phone: +91 00000 00000<br>
+          Email: hello@goldenenterprises.com<br>
+          Open daily, 10:00 am to 8:00 pm
+        </address>
+      </div>
+      <form class="form" action="#" method="post">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" required>
+        <label for="phone">Phone number</label>
+        <input id="phone" name="phone" type="tel" required>
+        <label for="occasion">Occasion</label>
+        <select id="occasion" name="occasion">
+          <option>Birthday</option><option>Wedding or engagement</option><option>Baby shower</option><option>Anniversary</option><option>Festival</option><option>Corporate event</option><option>Other</option>
+        </select>
+        <label for="msg">What do you need?</label>
+        <textarea id="msg" name="message" rows="4"></textarea>
+        <button type="submit" class="btn">Send request</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="logo">Golden <span>Enterprises</span></p>
+    <p>&copy; 2026 Golden Enterprises. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
